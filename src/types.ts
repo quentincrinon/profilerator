@@ -13,11 +13,11 @@ export type ProfileLocation = {
   state: string;
   country: string;
   postcode: number;
-  coordinates: {
+  coordinates?: {
     latitude: string;
     longiture: string;
   };
-  timezone: {
+  timezone?: {
     offset: string;
     description: string;
   };

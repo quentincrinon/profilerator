@@ -6,22 +6,37 @@ type ButtonProps = {
 };
 
 const ButtonCommon = styled.button`
-  margin: ${({ theme }) => theme.spacing}px;
-  border-radius: 3px;
-  cursor: pointer;
+  font-family: 'Arimo', sans-serif;
+  font-size: 1em;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 
-  color: ${({ theme }) => theme.colors.textContrast};
-  border: 2px solid ${({ theme }) => theme.colors.secondary};
-  background-color: ${({ theme }) => theme.colors.secondary};
+  margin: ${({ theme }) => theme.spacing / 2}px 0;
+  padding: ${({ theme }) => theme.spacing}px ${({ theme }) => theme.spacing * 2}px;
+
+  border-radius: ${({ theme }) => theme.borderRadius}px;
+  border: ${({ theme }) => theme.borderWidth}px solid ${({ theme }) => theme.colors.border};
+
+  color: ${({ theme }) => theme.colors.buttonText};
+  background-color: ${({ theme }) => theme.colors.buttonBackground};
+
+  cursor: pointer;
+  transition: all 0.2s ease;
 
   &:hover {
-    background-color: ${({ theme }) => theme.colors.secondaryLight};
+    color: ${({ theme }) => theme.colors.buttonTextHover};
+    background-color: ${({ theme }) => theme.colors.buttonBackgroundHover};
+    border-color: ${({ theme }) => theme.colors.border};
+  }
+
+  &:active {
+    transform: translateY(1px);
   }
 `;
 
 const StyledButton = styled(ButtonCommon)`
-  font-size: 1em;
-  padding: ${({ theme }) => theme.spacing}px ${({ theme }) => theme.spacing * 2}px;
+  min-width: 96px;
 `;
 
 export const Button = ({ onClick, children }: ButtonProps) => (
@@ -30,6 +45,7 @@ export const Button = ({ onClick, children }: ButtonProps) => (
 
 const StyledIconButton = styled(ButtonCommon)`
   padding: ${({ theme }) => theme.spacing / 2}px ${({ theme }) => theme.spacing}px;
+  min-width: auto;
 `;
 
 export const IconButton = ({ onClick, children }: ButtonProps) => (
