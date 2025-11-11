@@ -1,34 +1,55 @@
 import { createGlobalStyle } from "styled-components";
-import { lighten } from "polished";
 
 export const theme = {
   colors: {
-    primary: "#0a0908",
-    primaryLight: lighten(0.5, "#0a0908"),
-    secondary: "#22333b",
-    secondaryLight: lighten(0.2, "#22333b"),
-    tertiary: "#eae0d5",
-    text: "#0a0908",
-    textContrast: "#fff",
+    background: "#ffffff",
+    text: "#000000",
+    border: "#000000",
+    buttonBackground: "#000000",
+    buttonText: "#ffffff",
+    buttonBackgroundHover: "#ffffff",
+    buttonTextHover: "#000000",
   },
-  fontSize: 16,
+  fontSize: 10,
   spacing: 8,
-  toggleSize: 20,
+  borderWidth: 1,
+  borderRadius: 0,
+  lineHeight: 1.2,
+  headingLineHeight: 0.9,
+  headingLetterSpacing: "-0.025em",
 };
 
 export const GlobalStyles = createGlobalStyle`
+  @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&family=Arimo:wght@400;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
   body {
-    font-family: Arial, sans-serif;
+    font-family: 'Arimo', sans-serif;
     font-size: ${({ theme }) => theme.fontSize}px;
-    background-color: #fff;
+    font-weight: 400;
+    line-height: ${({ theme }) => theme.lineHeight};
+    background-color: ${({ theme }) => theme.colors.background};
     color: ${({ theme }) => theme.colors.text};
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 300px;
+    min-width: 320px;
     padding: ${({ theme }) => theme.spacing * 2}px;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    line-height: ${({ theme }) => theme.headingLineHeight};
+    letter-spacing: ${({ theme }) => theme.headingLetterSpacing};
+  }
+
   #root {
     width: 100%;
     display: flex;
